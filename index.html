@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111116">
+    <title>NodeSift | Network Security</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Sidebar navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">N</span>
+                <div>
+                    <h2>NodeSift</h2>
+                    <p>NETWORK SECURITY</p>
+                </div>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="Dashboard">
+                    <span>◈</span> Dashboard
+                </button>
+
+                <button class="nav-link" data-page="Packet Analyzer">
+                    <span>⌁</span> Packet Analyzer
+                </button>
+
+                <button class="nav-link" data-page="Traffic Analysis">
+                    <span>▥</span> Traffic Analysis
+                </button>
+
+                <button class="nav-link" data-page="Threat Detection">
+                    <span>⬡</span> Threat Detection
+                </button>
+
+                <button class="nav-link" data-page="Reports">
+                    <span>▤</span> Reports
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>Demo environment</strong>
+                        <p>Simulated traffic only</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">NETWORK MONITORING</p>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="demo-badge">● DEMO MODE</span>
+                    <button id="monitor-button" class="primary-button">
+                        Start Demo
+                    </button>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <h2>Network Overview</h2>
+                    <p>
+                        Monitor traffic statistics and review sample
+                        security events in one place.
+                    </p>
+                </div>
+                <span class="live-label">
+                    <span class="status-dot"></span>
+                    <span id="monitor-status">Demo stopped</span>
+                </span>
+            </section>
+
+            <!-- Statistics cards -->
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <p>Total Packets</p>
+                    <h2 id="packet-count">1,284</h2>
+                    <span class="stat-note">Sample packet records</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Bandwidth</p>
+                    <h2 id="bandwidth">2.4 MB/s</h2>
+                    <span class="stat-note">Simulated traffic rate</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Active Hosts</p>
+                    <h2 id="host-count">8</h2>
+                    <span class="stat-note">Sample host count</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Security Alerts</p>
+                    <h2 id="alert-count">3</h2>
+                    <span class="stat-note">Sample alerts</span>
+                </article>
+            </section>
+
+            <!-- Traffic visualization -->
+            <section class="panel traffic-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Traffic Activity</h2>
+                        <p>Illustrative traffic levels</p>
+                    </div>
+                    <span class="subtle-badge">DEMO DATA</span>
+                </div>
+
+                <div class="traffic-chart" aria-label="Illustrative traffic chart">
+                    <div class="chart-y-labels">
+                        <span>High</span>
+                        <span>Medium</span>
+                        <span>Low</span>
+                    </div>
+
+                    <div class="chart-bars">
+                        <div class="bar-column">
+                            <div class="bar" style="height: 38%"></div>
+                            <span>09:00</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 65%"></div>
+                            <span>09:05</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 47%"></div>
+                            <span>09:10</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 82%"></div>
+                            <span>09:15</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 55%"></div>
+                            <span>09:20</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 72%"></div>
+                            <span>09:25</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 44%"></div>
+                            <span>09:30</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar" style="height: 90%"></div>
+                            <span>09:35</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Packet records -->
+            <section class="panel packets-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Packet Records</h2>
+                        <p>Example data for learning and testing</p>
+                    </div>
+
+                    <input
+                        id="packet-search"
+                        type="search"
+                        placeholder="Search protocol..."
+                        aria-label="Search packet protocols"
+                    >
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Source IP</th>
+                                <th>Destination IP</th>
+                                <th>Protocol</th>
+                                <th>Size</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="packet-table">
+                            <!-- JavaScript inserts sample rows here -->
+                        </tbody>
+                    </table>
+                </div>
+                <p id="table-message" class="table-message"></p>
+            </section>
+
+            <!-- Security alerts -->
+            <section class="panel alerts-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Security Events</h2>
+                        <p>Illustrative events, not real detections</p>
+                    </div>
+                </div>
+
+                <div class="alert-item">
+                    <span class="alert-icon">!</span>
+                    <div>
+                        <strong>Unusual traffic rate</strong>
+                        <p>Example event · Review traffic volume</p>
+                    </div>
+                    <span class="severity medium">MEDIUM</span>
+                </div>
+
+                <div class="alert-item">
+                    <span class="alert-icon">!</span>
+                    <div>
+                        <strong>Multiple destination ports</strong>
+                        <p>Example event · Inspect host activity</p>
+                    </div>
+                    <span class="severity high">HIGH</span>
+                </div>
+
+                <div class="alert-item">
+                    <span class="alert-icon">i</span>
+                    <div>
+                        <strong>New host observed</strong>
+                        <p>Example event · Verify the device</p>
+                    </div>
+                    <span class="severity low">LOW</span>
+                </div>
+            </section>
+
+            
+<!-- Packet Analyzer workspace -->
+<section id="module-message" class="welcome" style="display: none;">
+  <h2>Packet Analyzer</h2>
+  <p>Inspect and search simulated network packets.</p>
+</section>
+
+
+            <footer>
+                NodeSift · Learning prototype · No live packet capture
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
