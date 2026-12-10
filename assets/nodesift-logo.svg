@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90" role="img" aria-labelledby="title">
+  <title id="title">NodeSift Technology</title>
+  <g fill="#e52a32">
+    <path d="M4 22 24 42 44 22v37L24 81 4 59z"/>
+    <path d="M54 20 74 0 94 20v39L74 39 54 59z"/>
+  </g>
+  <text x="112" y="42" fill="#f7f7f8" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2">NODESIFT</text>
+  <text x="115" y="68" fill="#c8c8cc" font-family="Arial, sans-serif" font-size="15" letter-spacing="5">TECHNOLOGY</text>
+</svg>
